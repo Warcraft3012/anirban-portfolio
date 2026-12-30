@@ -1,7 +1,7 @@
 {
   "name": "anirban-portfolio",
   "version": "1.0.0",
-  "description": "Portfolio website for Anirban Chakravertty - Data Analyst & Backend Developer",
+  "description": "Portfolio website of Anirban Chakravertty, AI engineer",
   "main": "index.js",
   "scripts": {
     "start": "npx http-server src -p 3000 -o",
@@ -10,9 +10,8 @@
   },
   "keywords": [
     "portfolio",
-    "data-analyst",
-    "backend-developer",
-    "tron-theme"
+    "ai-engineer",
+    "python"
   ],
   "author": "Anirban Chakravertty",
   "license": "MIT",

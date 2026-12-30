@@ -1,0 +1,90 @@
+:root { color-scheme: light; --ink: #1d1a2b; --sun: #ffcf33; --blue: #2a3fe0; --coral: #f3a88f; --plum: #6d2b4d }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; overflow-x: clip }
+.band { padding: clamp(40px, 6vw, 88px) max(5vw, 16px, (100vw - 1200px) / 2) }
+.hero { background: var(--sun); padding-top: 20px }
+h1, h2, h3, p, figure, blockquote { margin: 0 }
+h1, h2 { line-height: 1.07; letter-spacing: -.02em; font-weight: 800; text-wrap: balance }
+h1 { font-size: clamp(36px, 5vw, 58px) }
+h2 { font-size: clamp(29px, 3.6vw, 42px) }
+h3 { font-size: 20px; line-height: 1.25 }
+p { margin-top: 14px; max-width: 65ch }
+.lead { font-size: 20px; line-height: 1.45 }
+a { color: inherit; text-underline-offset: 3px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+img { display: block; max-width: 100%; height: auto }
+code { font-size: .92em; overflow-wrap: anywhere }
+.skip { position: absolute; left: -999px }
+.skip:focus { left: 16px; top: 8px; background: #fff; padding: 10px; z-index: 1 }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; margin-bottom: clamp(20px, 4vw, 48px) }
+header a { display: inline-block; padding: 10px 0; text-decoration: none; font-weight: 500 }
+header a:hover { text-decoration: underline }
+nav { display: flex; gap: clamp(14px, 3vw, 28px) }
+.name { font-weight: 800 }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 80px); align-items: start }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 26px }
+.links a { padding: 10px 0; font-weight: 700 }
+a.button { display: inline-block; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 6px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere }
+a.button:hover { background: var(--blue) }
+
+.test { grid-row: span 2 }
+.test h2 { font-size: 24px }
+.test p { margin-top: 6px }
+.methods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px }
+button { font: inherit; color: inherit; cursor: pointer }
+.methods button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: none; font-weight: 700; font-size: 15px }
+.methods [aria-pressed=true] { background: var(--ink); color: #fff }
+.test .score { font-weight: 700; min-height: 3.1em; margin-top: 12px }
+.grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; margin-top: 8px }
+.grid button { aspect-ratio: 1.25; padding: 0; border: 2px solid var(--ink); border-radius: 4px; background: none; font-size: 15px; font-weight: 700; transition: background-color .25s, color .25s }
+.grid .near { background: #fff }
+.grid .first { background: var(--ink); color: #fff }
+.grid [aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; outline: 3px solid #fff; outline-offset: 0 }
+.picked { border-top: 2px solid var(--ink); padding-top: 14px }
+.picked p { margin-top: 4px }
+.picked .q { font-size: 20px; line-height: 1.3; font-weight: 700 }
+.picked ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; padding: 0 }
+.picked li { font-size: 14px; line-height: 1.3 }
+.picked li b { display: block; font-size: 26px }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); margin-top: 44px }
+.three h3 { min-height: 2.5em }
+.figure { font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--blue); margin-top: 16px }
+.bars { margin-top: 16px; display: grid; gap: 6px }
+.bars div { font-size: 14px; line-height: 1.2 }
+.bars i { display: block; height: 14px; background: var(--ink); margin-top: 3px }
+.bars div:last-child i { background: var(--blue) }
+.note { font-size: 15px; margin-top: 36px }
+
+.coach { background: var(--coral) }
+.coach .split, .defend .split { align-items: center }
+.coach img { border-radius: 8px }
+.defend { background: var(--plum); color: #fff }
+.defend a.button { background: var(--sun); color: var(--ink) }
+.defend :focus-visible, footer :focus-visible { outline-color: #fff }
+blockquote { background: #fff; color: var(--ink); padding: 18px 20px; border-radius: 8px; margin-right: 10% }
+blockquote b { display: block; margin-bottom: 4px }
+.verdict { background: var(--sun); margin: 12px 0 0 10% }
+figcaption { font-size: 14px; margin-top: 12px; text-align: right }
+#experience h3 { margin-top: 28px }
+#experience p { margin-top: 6px }
+.when { font-size: 15px; color: #5a5668 }
+footer { background: var(--ink); color: #fff }
+footer h2 { max-width: 20em }
+footer a.button { background: var(--sun); color: var(--ink) }
+footer a.button:hover, .defend a.button:hover { background: #fff }
+
+@media (max-width: 860px) {
+  .split, .three { grid-template-columns: minmax(0, 1fr) }
+  .test { grid-row: auto }
+  .three h3 { min-height: 0 }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px }
+  .grid button { aspect-ratio: 1 }
+  .methods button { padding: 0 10px }
+  footer a.button { font-size: 15px; padding: 12px 14px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .grid button { transition: none } }

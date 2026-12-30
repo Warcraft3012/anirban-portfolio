@@ -1,333 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anirban Chakravertty - Data Analyst & Backend Developer</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/tron-theme.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anirban Chakravertty, AI engineer</title>
+<meta name="description" content="AI engineer in Bhopal, India. I build document search and local AI tools in Python, and publish how well they work.">
+<meta property="og:title" content="Anirban Chakravertty, AI engineer">
+<meta property="og:description" content="I build AI search, then measure whether it works. See the results of all 80 test questions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffcf33'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%231d1a2b'/%3E%3Crect x='17' y='6' width='9' height='9' fill='%231d1a2b'/%3E%3Crect x='6' y='17' width='9' height='9' fill='%231d1a2b'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%232a3fe0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="tron-cursor">
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="loading-cube"></div>
-            <p class="loading-text">Initializing Neural Network...</p>
-        </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero band">
+  <header>
+    <a class="name" href="#main">Anirban Chakravertty</a>
+    <nav aria-label="Main"><a href="#lessons">Results</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="split">
+    <div>
+      <h1>I build AI search, then measure whether it works.</h1>
+      <p class="lead">I’m an AI engineer in Bhopal, India. I make document search and AI tools in Python, and I publish the results, including the misses.</p>
+      <p class="links"><a class="button" href="resume.pdf">Résumé</a><a href="https://github.com/Warcraft3012">GitHub</a><a href="https://www.linkedin.com/in/anirban-chakravertty/">LinkedIn</a></p>
     </div>
+    <section class="test" aria-labelledby="test-title">
+      <h2 id="test-title">80 questions, one square each</h2>
+      <p>The number is where my search placed the passage with the answer. 1 is best, – means it wasn’t found.</p>
+      <div class="methods" role="group" aria-label="Search method" id="methods"></div>
+      <p class="score" id="score" aria-live="polite">The finished search puts the right passage first for 60 of 80 questions. Meaning search alone manages 42.</p>
+      <div class="grid" id="grid" role="group" aria-label="Test questions. Use the arrow keys to move between them."></div>
+    </section>
+    <div class="picked" id="picked" aria-live="polite"></div>
+  </main>
+</div>
 
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <nav class="nav-container">
-            <div class="nav-brand">AC</div>
-            <ul class="nav-menu">
-                <li><a href="#hero" class="nav-link">HOME</a></li>
-                <li><a href="#skills" class="nav-link">SKILLS</a></li>
-                <li><a href="#projects" class="nav-link">PROJECTS</a></li>
-                <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
-                <li><a href="#education" class="nav-link">EDUCATION</a></li>
-                <li><a href="#contact" class="nav-link">CONTACT</a></li>
-            </ul>
-        </nav>
-    </header>
+<section id="lessons" class="band">
+  <h2>What those 80 questions taught me</h2>
+  <p class="lead">The project is <a href="https://github.com/Warcraft3012/rag-doc-intelligence">RAG Document Intelligence</a> (retrieval-augmented generation). It finds passages in your documents, then a language model answers from those passages only. I tested it on 51 Python design documents.</p>
+  <div class="three">
+    <article>
+      <h3>Merging two searches wasn’t enough</h3>
+      <div class="bars" id="bars"></div>
+      <p>Merging found more answers in the top five, but put fewer of them first than keyword search alone. A second model that rereads the best ten fixed the order. It also takes the search from about 0.03 to 0.9 seconds.</p>
+    </article>
+    <article>
+      <h3>It should say “not in the documents”</h3>
+      <p class="figure">18 of 25</p>
+      <p>That’s how many unanswerable questions it stopped on a fresh set, with no real question blocked. The other 7 got through to the language model, which is told to refuse them too.</p>
+    </article>
+    <article>
+      <h3>The fact checker is too strict</h3>
+      <p class="figure">27 of 30</p>
+      <p>It caught 27 of 30 sentences with a changed fact, but also flagged 11 of 30 true ones. So the app treats a warning as “check the source”, not “this is wrong”.</p>
+    </article>
+  </div>
+  <p class="note">How far to trust this: a small AI model wrote the 80 questions, so a gap of two or three is noise. The fresh questions and test sentences are small sets, also written by AI. <a href="https://github.com/Warcraft3012/rag-doc-intelligence#accuracy">Full results and how to repeat them</a></p>
+</section>
 
-    <!-- Add this in the <body> tag, right after the opening <body> tag -->
-    <audio id="background-music" preload="none" loop>
-        <source src="assets/audio/background-music.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-
-    <!-- Mute Button - Add this in the <header> section, after <nav> -->
-    <div class="music-control">
-        <button id="music-toggle" class="music-btn" title="Toggle Music">
-            <span class="music-icon">🔊</span>
-        </button>
+<div id="projects">
+<section class="coach band">
+  <div class="split">
+    <div>
+      <h2>Speaking coach</h2>
+      <p class="lead">Practise talks, debates and job interviews out loud, then get a score and one thing to fix first.</p>
+      <p>Speech recognition and feedback run on your own computer, so recordings and scores are never uploaded. Its known weak spot: the grammar check misses about a third of mistakes.</p>
+      <p>Python, Ollama</p>
+      <p><a class="button" href="https://github.com/Warcraft3012/speaking-coach">See the code</a></p>
     </div>
+    <img src="speaking-coach.webp" width="1280" height="860" loading="lazy" alt="Speaking coach home screen: a theatre with a studio, sound lab, interview room and debate floor">
+  </div>
+</section>
+<section class="defend band">
+  <div class="split">
+    <div>
+      <h2>Defend my project</h2>
+      <p class="lead">It’s easy to build an app with AI and be unable to explain it. This interviews you about your own code and checks your answers against it.</p>
+      <p>It asks six questions, points to the exact line you got wrong, and tells you what to study. It’s a free add-on (a “skill”) for Claude Code.</p>
+      <p><a class="button" href="https://github.com/Warcraft3012/defend-my-project">Try it</a></p>
+    </div>
+    <figure>
+      <blockquote><b>Answer</b>The server picks a random code and saves it in a SQLite database.</blockquote>
+      <blockquote class="verdict"><b>Verdict: wrong</b>Not random: the same link always gives the same code (<code>app.py:10</code>). Not SQLite: it writes to <code>links.json</code> (<code>app.py:12</code>).</blockquote>
+      <figcaption>Shortened from a test on a small link shortener</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-background">
-                <canvas id="hero-canvas" class="hero-canvas"></canvas>
-            </div>
-            <div class="hero-content">
-                <h1 class="hero-title glitch" data-text="Anirban Chakravertty">Anirban Chakravertty</h1>
-                <p class="hero-tagline">Python Developer</p>
-                <p class="hero-subtitle">AI/ML Engineer building generative AI pipelines, distributed backend systems & data analysis products</p>
-                <div class="hero-cta">
-                    <a href="assets/resume/resume.pdf" download="Anirban_Chakravertty_Resume.pdf" class="cta-button primary">
-                        <span class="btn-icon">📄</span>
-                        <span class="btn-text">Get Resume</span>
-                    </a>
-                    <a href="https://github.com/Warcraft3012" target="_blank" class="cta-button secondary">
-                        <span class="btn-icon">💻</span>
-                        <span class="btn-text">GitHub</span>
-                    </a>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <span>SCROLL</span>
-            </div>
-        </section>
+<section id="experience" class="band split">
+  <div>
+    <h2>Experience</h2>
+    <h3>Automation and Client Management, Obliviate</h3>
+    <p class="when">December 2026 to now</p>
+    <p>Automating internal work and managing clients.</p>
+    <h3>AI/ML Developer Intern, Cyphersol</h3>
+    <p class="when">June to December 2026</p>
+    <p>Built an AI assistant that runs offline inside a desktop app for analysing bank statements. Built a tool that pulls names out of bank transactions. Built the bank demo of a tool for investigating accounts suspected of moving stolen money.</p>
+    <h3>Python Developer Intern, Yash Technologies</h3>
+    <p class="when">October 2025 to March 2026, Indore</p>
+    <p>Built a Streamlit web app showing a fitness company’s key business figures, and a Power BI dashboard covering more than 10,000 job listings. Wrote the Python and SQL that cleaned the data.</p>
+    <h3>Deal Analytics and Strategy Intern, Incubyte</h3>
+    <p class="when">June to August 2025, Gurgaon</p>
+    <p>Wrote PySpark data pipelines on Databricks and custom Power BI charts in Deneb.</p>
+  </div>
+  <div>
+    <h2>Background</h2>
+    <h3>Education</h3>
+    <p>Bachelor of Technology in Computer Science, specialising in AI and machine learning, Manipal University Jaipur</p>
+    <h3>Tools I use</h3>
+    <p>Python, FastAPI, Streamlit, ChromaDB, Docker, SQL, PySpark, Databricks, Power BI, Go</p>
+    <h3>Certificates</h3>
+    <p>Microsoft Power BI Data Analyst Associate (2025)<br>IBM Data Science Professional (2025)<br>Google Data Analytics Professional (2024)</p>
+  </div>
+</section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="skills-section">
-            <h2 class="section-title">Skills Arsenal</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🐍</div>
-                    <h3>Python</h3>
-                    <p>Data Processing & Analysis</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 90%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔍</div>
-                    <h3>SQL</h3>
-                    <p>Database Management</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 85%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">📊</div>
-                    <h3>Power BI</h3>
-                    <p>Data Visualization</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 80%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🚀</div>
-                    <h3>Streamlit</h3>
-                    <p>Web App Development</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">⚡</div>
-                    <h3>Go</h3>
-                    <p>Backend Systems</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 70%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🤖</div>
-                    <h3>Gen AI</h3>
-                    <p>LLMs, RAG, Prompt Engineering</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 88%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">☁️</div>
-                    <h3>Cloud Platforms</h3>
-                    <p>AWS, Azure, GCP</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 80%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">⚙️</div>
-                    <h3>FastAPI</h3>
-                    <p>API Development</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 78%;"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">💾</div>
-                    <h3>Redis</h3>
-                    <p>Caching & Sessions</p>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 72%;"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects-section">
-            <h2 class="section-title">Project Portfolio</h2>
-            <div class="projects-grid">
-                <!-- Fitness Tracker Analytics -->
-                <div class="project-card" data-project="fitness">
-                    <div class="project-header">
-                        <h3>Fitness Tracker Analytics</h3>
-                        <span class="project-tag">Data Analytics</span>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            Advanced fitness analytics platform with real-time data processing and insights. Built with Python and Streamlit, providing users with comprehensive health metrics tracking.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">Streamlit</span>
-                            <span class="tech-badge">SQL</span>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Warcraft3012/fitness-project-" target="_blank" class="project-btn">Source Code</a>
-                    </div>
-                </div>
-
-                <!-- Distributed Backend Platform -->
-                <div class="project-card" data-project="backend">
-                    <div class="project-header">
-                        <h3>Distributed Backend Platform</h3>
-                        <span class="project-tag">Backend</span>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            High-performance distributed system architecture with load balancing and microservices. Engineered for scalability and reliability across multiple servers.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Go</span>
-                            <span class="tech-badge">Docker</span>
-                            <span class="tech-badge">Kubernetes</span>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="#" class="project-btn disabled">Coming Soon</a>
-                    </div>
-                </div>
-
-                <!-- Indian Job Analysis Dashboard -->
-                <div class="project-card" data-project="dashboard">
-                    <div class="project-header">
-                        <h3>Indian Job Analysis Dashboard</h3>
-                        <span class="project-tag">Data Visualization</span>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            Comprehensive job market analysis for India with interactive visualizations. Tracks employment trends, salary distributions, and skill demand across industries.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Power BI</span>
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">SQL</span>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Warcraft3012/indian-job-dashboard" target="_blank" class="project-btn">Source Code</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="experience-section">
-            <h2 class="section-title">Professional Journey</h2>
-            <div class="timeline">
-                <div class="timeline-track">
-                    <div class="timeline-item" data-company="yash">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3>Python Developer Intern</h3>
-                                <span class="company-name">Yash Technologies</span>
-                            </div>
-                            <span class="timeline-date">Oct 2025 - Mar 2026</span>
-                            <p class="timeline-description">
-                                Engineered data pipelines and ETL workflows using PySpark and SQL. Built Power BI dashboards analyzing 10,000+ job listings with advanced data cleaning and transformation. Drove data-informed operational decisions for enterprise clients.
-                            </p>
-                            <div class="timeline-highlights">
-                                <span class="highlight">PySpark ETL Pipelines</span>
-                                <span class="highlight">Power BI Dashboards</span>
-                                <span class="highlight">SQL Optimization</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item" data-company="incubyte">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3>Deal Analytics & Strategy Intern</h3>
-                                <span class="company-name">Incubyte (Gurgaon)</span>
-                            </div>
-                            <span class="timeline-date">Jun 2025 - Aug 2025</span>
-                            <p class="timeline-description">
-                                Developed analytics and strategy solutions at Incubyte's Gurgaon office. Analyzed deal pipelines and market opportunities using data-driven insights. Contributed to strategic initiatives through comprehensive data analysis and reporting.
-                            </p>
-                            <div class="timeline-highlights">
-                                <span class="highlight">Deal Pipeline Analytics</span>
-                                <span class="highlight">Market Analysis</span>
-                                <span class="highlight">Strategic Reporting</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="education-section">
-            <h2 class="section-title">Education & Certifications</h2>
-            <div class="education-grid">
-                <!-- Education Container -->
-                <div class="edu-category">
-                    <h3 class="edu-category-title">Academic</h3>
-                    <div class="edu-items" id="education-container">
-                        <!-- Dynamically loaded from data.json -->
-                    </div>
-                </div>
-
-                <!-- Certifications Container -->
-                <div class="edu-category">
-                    <h3 class="edu-category-title">Certifications</h3>
-                    <div class="edu-items" id="certifications-container">
-                        <!-- Dynamically loaded from data.json -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact-section">
-            <h2 class="section-title">Connect With Me</h2>
-            <div class="contact-content">
-                <p class="contact-subtitle">Let's collaborate and create something extraordinary</p>
-                <div class="contact-links">
-                    <a href="mailto:anirbanchakravertty802@gmail.com" class="contact-btn email-btn">
-                        <span class="btn-icon">✉️</span>
-                        <span class="btn-text">Send Email</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/anirban-chakravertty-475b26316/" target="_blank" class="contact-btn linkedin-btn">
-                        <span class="btn-icon">💼</span>
-                        <span class="btn-text">LinkedIn Profile</span>
-                    </a>
-                    <a href="https://github.com/Warcraft3012" target="_blank" class="contact-btn github-btn">
-                        <span class="btn-icon">🔗</span>
-                        <span class="btn-text">GitHub Profile</span>
-                    </a>
-                </div>
-                <div class="contact-info">
-                    <p><strong>Email:</strong> anirbanchakravertty802@gmail.com</p>
-                    <p><strong>Location:</strong> India</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Anirban Chakravertty. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#hero">Back to Top</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-    <script src="js/animations.js"></script>
-    <script src="js/components.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/data-loader.js"></script>  <!-- Add this line -->
+<footer id="contact" class="band">
+  <h2>Hiring for AI search, or have a question about the tests?</h2>
+  <p class="links"><a class="button" href="mailto:anirbanchakravertty802@gmail.com">anirbanchakravertty802@gmail.com</a><a href="https://www.linkedin.com/in/anirban-chakravertty/">LinkedIn</a><a href="https://github.com/Warcraft3012">GitHub</a></p>
+</footer>
+<script src="questions.js"></script>
+<script src="grid.js"></script>
 </body>
 </html>

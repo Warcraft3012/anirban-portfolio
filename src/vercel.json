@@ -2,6 +2,9 @@
   "buildCommand": "echo \"Static site\"",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/assets/resume/resume.pdf", "destination": "/resume.pdf", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
